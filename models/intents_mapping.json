@@ -1,0 +1,180 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hi",
+        "Hello",
+        "Hey",
+        "Good day",
+        "Howdy",
+        "Hi there",
+        "Is anyone there?",
+        "Greetings",
+        "What's up",
+        "Yo"
+      ],
+      "responses": [
+        "Hello! I am your NLP-powered AI Chatbot. How can I help you today?",
+        "Hi there! Nice to meet you. What can I do for you?",
+        "Hey! How's it going? Ask me anything about Machine Learning, Pandas, or Scikit-learn!",
+        "Greetings! Ready to chat and explore some NLP concepts?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "See you later",
+        "Goodbye",
+        "Nice chatting to you, bye",
+        "I must go now",
+        "Talk to you later",
+        "Farewell",
+        "Exit",
+        "Quit"
+      ],
+      "responses": [
+        "Goodbye! Have a wonderful day!",
+        "See you later! Feel free to come back and chat anytime.",
+        "Bye! Happy coding with Scikit-learn and Pandas!",
+        "Farewell! Hope I was helpful today."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "Thanks",
+        "Thank you",
+        "That's helpful",
+        "Awesome, thanks",
+        "Thanks for helping me",
+        "Much appreciated",
+        "You're great",
+        "Perfect"
+      ],
+      "responses": [
+        "You're very welcome! Let me know if there's anything else.",
+        "Anytime! Happy to help.",
+        "Glad I could be of assistance!",
+        "My pleasure! Feel free to ask more questions."
+      ]
+    },
+    {
+      "tag": "bot_info",
+      "patterns": [
+        "Who are you?",
+        "What is your name?",
+        "Tell me about yourself",
+        "Are you a robot?",
+        "What are you?",
+        "Who made you?"
+      ],
+      "responses": [
+        "I am an intelligent Chatbot trained using Natural Language Processing (NLP) and Scikit-learn in Python!",
+        "My name is ML-Bot! I use a TF-IDF Vectorizer and a Scikit-learn Classifier to categorize your questions and respond.",
+        "I'm an AI assistant built to showcase Python Machine Learning, Pandas, and Natural Language Processing."
+      ]
+    },
+    {
+      "tag": "capabilities",
+      "patterns": [
+        "What can you do?",
+        "What are your features?",
+        "How do you work?",
+        "What can I ask you?",
+        "Show me what you can do"
+      ],
+      "responses": [
+        "I can answer questions about Natural Language Processing, Scikit-learn, and Pandas. You can also edit my training intents in the UI, retrain me with different machine learning algorithms, and view my prediction confidence in real-time!",
+        "I can classify text queries, retrain myself live with new intents, show you probability distributions of my classifications, and chat about machine learning."
+      ]
+    },
+    {
+      "tag": "ml_explanation",
+      "patterns": [
+        "What is machine learning?",
+        "Explain machine learning",
+        "How does ML work?",
+        "Tell me about ML",
+        "Define machine learning"
+      ],
+      "responses": [
+        "Machine Learning (ML) is a branch of AI focused on building systems that learn from data, identify patterns, and make decisions with minimal human intervention. For instance, I learn from your patterns to match them to the correct tags!",
+        "ML is about using algorithms to parse data, learn from it, and then make a determination or prediction about something in the world. I'm using supervised learning right now!"
+      ]
+    },
+    {
+      "tag": "pandas_explanation",
+      "patterns": [
+        "What is Pandas?",
+        "Why use Pandas?",
+        "Tell me about Pandas in Python",
+        "Explain Pandas library",
+        "What does Pandas do?"
+      ],
+      "responses": [
+        "Pandas is a fast, powerful, flexible, and easy-to-use open-source data analysis and manipulation tool built on top of Python. In this application, Pandas is used to structure, load, and analyze the chatbot intents and training data statistics.",
+        "Pandas provides data structures like DataFrames that make handling structured data (like JSON or CSV intents) extremely convenient. We use it to calculate metrics like class distributions, word counts, and average pattern lengths!"
+      ]
+    },
+    {
+      "tag": "scikit_learn_explanation",
+      "patterns": [
+        "What is Scikit-learn?",
+        "Explain sklearn",
+        "What ML library do you use?",
+        "How do you classify text?",
+        "Tell me about Scikit-learn"
+      ],
+      "responses": [
+        "Scikit-learn (sklearn) is a premier machine learning library for Python. It provides simple and efficient tools for predictive data analysis. I use Scikit-learn's `TfidfVectorizer` to convert text into numbers, and models like `LogisticRegression` or `LinearSVC` to classify your questions.",
+        "I use Scikit-learn! It handles the feature extraction (TF-IDF) and provides classification algorithms that predict the intent of your query, along with confidence scores."
+      ]
+    },
+    {
+      "tag": "nlp_explanation",
+      "patterns": [
+        "What is Natural Language Processing?",
+        "What is NLP?",
+        "How do you understand text?",
+        "Tell me about NLP",
+        "Explain NLP"
+      ],
+      "responses": [
+        "Natural Language Processing (NLP) is a field of AI that helps computers understand, interpret, and manipulate human language. I use NLP techniques like lowercasing, tokenization, removing punctuation, and lemmatization to clean up your text before classification.",
+        "NLP bridges the gap between human communication and computer understanding. By cleaning, lemmatizing, and vectorizing sentences, we turn text into structured matrices that machine learning models can understand."
+      ]
+    },
+    {
+      "tag": "joke",
+      "patterns": [
+        "Tell me a joke",
+        "Do you know any jokes?",
+        "Make me laugh",
+        "Say something funny",
+        "Tell a joke"
+      ],
+      "responses": [
+        "Why did the machine learning model break up with the dataset? It found it too biased!",
+        "Why do Python programmers prefer dark mode? Because light attracts bugs!",
+        "An SQL query walks into a bar, walks up to two tables and asks, 'Can I join you?'",
+        "There are 10 types of people in the world: those who understand binary, and those who don't."
+      ]
+    },
+    {
+      "tag": "help",
+      "patterns": [
+        "Help me",
+        "I need help",
+        "What should I do?",
+        "Help",
+        "Can you help me?"
+      ],
+      "responses": [
+        "I can help you explore NLP and Scikit-learn! Try asking questions like 'What is NLP?' or 'Explain Scikit-learn'. You can also use the control panel to add new intents, choose a different classifier, and retrain the model.",
+        "Sure! You can ask me about Pandas, Machine Learning, or NLP. If you want to customize me, use the sidebar to edit my patterns and retrain the model!"
+      ]
+    }
+  ]
+}

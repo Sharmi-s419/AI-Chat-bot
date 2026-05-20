@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot Studio - NLP, Scikit-learn & Pandas</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background glowing orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-brain brand-icon"></i>
+                <div class="brand-text">
+                    <h1>NLP Chatbot</h1>
+                    <span>Studio Dashboard</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" id="btn-chat-tab" onclick="switchTab('chat')">
+                    <i class="fa-solid fa-comments"></i> Chat Studio
+                </button>
+                <button class="nav-item" id="btn-intents-tab" onclick="switchTab('intents')">
+                    <i class="fa-solid fa-database"></i> Intent Manager
+                </button>
+            </nav>
+
+            <!-- Quick Tech Summary -->
+            <div class="tech-stack-card">
+                <h3>Built with Python</h3>
+                <div class="tech-tags">
+                    <span><i class="fa-brands fa-python"></i> Python</span>
+                    <span><i class="fa-solid fa-chart-simple"></i> Pandas</span>
+                    <span><i class="fa-solid fa-gears"></i> Scikit-Learn</span>
+                    <span><i class="fa-solid fa-language"></i> NLTK</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="workspace">
+            
+            <!-- TAB 1: CHAT STUDIO -->
+            <div id="tab-chat" class="tab-content active">
+                <div class="chat-studio-layout">
+                    
+                    <!-- Chat Interface (Center Column) -->
+                    <section class="chat-container-card">
+                        <header class="chat-header">
+                            <div class="chat-title-info">
+                                <span class="status-indicator online"></span>
+                                <div>
+                                    <h2>ML Assistant</h2>
+                                    <p id="active-model-lbl">Model: Logistic Regression (C=10.0)</p>
+                                </div>
+                            </div>
+                            <button class="action-btn" onclick="clearChat()" title="Clear chat history">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </header>
+                        
+                        <div class="chat-messages" id="chat-messages-box">
+                            <!-- Default greeting messages -->
+                            <div class="msg-wrapper bot">
+                                <div class="msg-avatar">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="msg-content">
+                                    <p>Hello! I am your custom NLP-powered AI Chatbot. I classify intents using Scikit-learn and analyze data with Pandas. Try asking me something!</p>
+                                    <span class="msg-time">Just now</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Typing Indicator -->
+                        <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+
+                        <div class="quick-prompts">
+                            <button onclick="sendQuickPrompt('What is NLP?')">What is NLP?</button>
+                            <button onclick="sendQuickPrompt('Explain Scikit-learn')">Explain Scikit-learn</button>
+                            <button onclick="sendQuickPrompt('What does Pandas do?')">What does Pandas do?</button>
+                            <button onclick="sendQuickPrompt('Tell me a joke')">Tell a joke</button>
+                        </div>
+
+                        <form class="chat-input-area" id="chat-form" onsubmit="handleSendMessage(event)">
+                            <input type="text" id="chat-input" placeholder="Type a message to classify..." autocomplete="off" required>
+                            <button type="submit" class="send-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Model Controls & Analytics (Right Column) -->
+                    <section class="analytics-panel">
+                        <!-- Model Selection & Hyperparameters -->
+                        <div class="panel-card config-card">
+                            <h3><i class="fa-solid fa-sliders"></i> Model Configuration</h3>
+                            
+                            <div class="config-field">
+                                <label for="select-model">Classifier Model
+                                    <i class="fa-solid fa-circle-info tooltip-icon" title="Choose the classification algorithm from Scikit-learn."></i>
+                                </label>
+                                <select id="select-model">
+                                    <option value="logistic_regression">Logistic Regression (Default)</option>
+                                    <option value="svc">Support Vector Classifier (Calibrated SVC)</option>
+                                    <option value="naive_bayes">Multinomial Naive Bayes</option>
+                                </select>
+                            </div>
+
+                            <div class="config-field">
+                                <label>N-Gram Range
+                                    <i class="fa-solid fa-circle-info tooltip-icon" title="Extract word sequences. (1,1) means single words; (1,2) includes word pairs for extra context."></i>
+                                </label>
+                                <div class="ngram-selectors">
+                                    <select id="ngram-min">
+                                        <option value="1" selected>Min: 1 (unigram)</option>
+                                        <option value="2">Min: 2 (bigram)</option>
+                                    </select>
+                                    <select id="ngram-max">
+                                        <option value="1">Max: 1</option>
+                                        <option value="2" selected>Max: 2</option>
+                                        <option value="3">Max: 3</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="config-field">
+                                <label for="input-threshold">Confidence Threshold: <span id="threshold-val">0.35</span>
+                                    <i class="fa-solid fa-circle-info tooltip-icon" title="Minimum classification probability required to accept prediction; lower falls back."></i>
+                                </label>
+                                <input type="range" id="input-threshold" min="0.10" max="0.90" step="0.05" value="0.35" oninput="document.getElementById('threshold-val').innerText = this.value">
+                            </div>
+
+                            <button class="primary-btn glow-btn" onclick="retrainModel()">
+                                <i class="fa-solid fa-rotate"></i> Retrain Model Live
+                            </button>
+                        </div>
+
+                        <!-- Real-time Classifier Probability Chart -->
+                        <div class="panel-card chart-card">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Intent Probabilities</h3>
+                            <p class="card-subtitle">Last prediction confidence distribution</p>
+                            <div class="chart-container">
+                                <canvas id="probabilities-chart"></canvas>
+                                <div id="no-chart-data" class="no-data-placeholder">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    <p>Send a message to see prediction probabilities</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pandas-generated training stats -->
+                        <div class="panel-card stats-card">
+                            <h3><i class="fa-solid fa-database"></i> Training Statistics</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-lbl">Total Patterns</span>
+                                    <span class="stat-num" id="stat-total-patterns">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-lbl">Unique Tags</span>
+                                    <span class="stat-num" id="stat-unique-tags">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-lbl">Avg Words / Pattern</span>
+                                    <span class="stat-num" id="stat-avg-words">-</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-lbl">Max Words</span>
+                                    <span class="stat-num" id="stat-max-words">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- TAB 2: INTENT MANAGER -->
+            <div id="tab-intents" class="tab-content">
+                <div class="intent-manager-layout">
+                    <!-- Intents List (Left Column) -->
+                    <div class="intents-list-card">
+                        <div class="list-header">
+                            <h2><i class="fa-solid fa-list"></i> Intent Tags</h2>
+                            <button class="icon-btn-add" onclick="addNewIntentPlaceholder()" title="Add New Intent">
+                                <i class="fa-solid fa-plus"></i> Add Intent
+                            </button>
+                        </div>
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="intent-search" placeholder="Search tags..." oninput="filterIntents()">
+                        </div>
+                        <ul class="intents-list" id="intents-ul">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Intent Details Editor (Right Column) -->
+                    <div class="intent-editor-card" id="intent-editor-panel">
+                        <div class="editor-placeholder" id="editor-no-selection">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <h3>Select or Create an Intent to Edit</h3>
+                            <p>Manage training patterns and response lists directly from this panel.</p>
+                        </div>
+
+                        <div class="editor-content" id="editor-form-container" style="display: none;">
+                            <header class="editor-header">
+                                <div class="editor-title-container">
+                                    <span class="tag-badge">Intent Tag</span>
+                                    <input type="text" id="editor-tag-input" placeholder="e.g. greeting" class="tag-title-input">
+                                </div>
+                                <div class="editor-actions">
+                                    <button class="btn-danger" onclick="deleteCurrentIntent()"><i class="fa-solid fa-trash"></i> Delete</button>
+                                </div>
+                            </header>
+
+                            <!-- Patterns / Training Phrases -->
+                            <div class="editor-section">
+                                <div class="section-title">
+                                    <h3><i class="fa-solid fa-quote-left"></i> Training Patterns (User input variations)</h3>
+                                    <button class="add-sub-btn" onclick="addPatternInput('')"><i class="fa-solid fa-plus"></i> Add Pattern</button>
+                                </div>
+                                <div class="inputs-container" id="patterns-inputs-box">
+                                    <!-- Inputs populated by JS -->
+                                </div>
+                            </div>
+
+                            <!-- Responses / Replies -->
+                            <div class="editor-section">
+                                <div class="section-title">
+                                    <h3><i class="fa-solid fa-reply"></i> Bot Responses (Randomly selected)</h3>
+                                    <button class="add-sub-btn" onclick="addResponseInput('')"><i class="fa-solid fa-plus"></i> Add Response</button>
+                                </div>
+                                <div class="inputs-container" id="responses-inputs-box">
+                                    <!-- Inputs populated by JS -->
+                                </div>
+                            </div>
+
+                            <footer class="editor-footer">
+                                <button class="primary-btn glow-btn" onclick="saveIntents()"><i class="fa-solid fa-floppy-disk"></i> Save & Compile Database</button>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Javascript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
